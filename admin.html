@@ -57,9 +57,8 @@
   <img src="assets/img/cnt-logo.png" alt="Tool24h">
   <h1>BẢNG QUẢN TRỊ</h1>
   <div class="sp"></div>
-  <span class="muted" id="who"></span>
+  <span class="muted" id="who">Quản trị viên</span>
   <a href="index.html">← Trang chủ</a>
-  <button type="button" onclick="CloneAuth.logout()">Đăng xuất</button>
 </div>
 
 <div class="adm-wrap">
@@ -135,8 +134,7 @@
 <script>
 (function () {
   'use strict';
-  var me = window.CloneAuth ? CloneAuth.current() : null;
-  if (!me || me.role !== 'admin') { location.replace('login.html?next=admin.html'); return; }
+  function pwHash(s) { var h = 5381; for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0; return 'h' + h.toString(16); }
 
   var $ = function (id) { return document.getElementById(id); };
   function toast(m) { var t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove('on'); }, 2200); }
@@ -146,8 +144,7 @@
   function hasKey(u) { return u.role === 'admin' || Number(u.vip) > 0 || Number(u.keyExp || 0) > Date.now(); }
 
   function render() {
-    $('who').textContent = me.username + ' · ' + me.email;
-    $('meInfo').textContent = 'Bạn đang đăng nhập với vai trò quản trị viên. Tên đăng nhập: ' + me.username + '. Email: ' + (me.email || '--') + '. Tạo lúc: ' + fmtDate(me.created) + '.';
+    $('meInfo').textContent = 'Trang quản trị không yêu cầu đăng nhập. Dữ liệu người dùng, giftcode và cấu hình lưu cục bộ trong trình duyệt (localStorage).';
     var users = CloneAuth.users();
     $('sUsers').textContent = users.length;
     $('sKey').textContent = users.filter(hasKey).length;
@@ -162,7 +159,7 @@
         '<button class="btn-a" onclick="toggleVip(' + i + ')">' + (Number(u.vip) > 0 ? 'Bỏ VIP' : 'Cấp VIP') + '</button>' +
         '<button class="btn-a ok" onclick="extendKey(' + i + ',7)">+7 ngày</button>' +
         '<button class="btn-a" onclick="resetPw(' + i + ')">Đổi MK</button>' +
-        (u.username !== me.username ? '<button class="btn-a danger" onclick="delUser(' + i + ')">Xoá</button>' : '') +
+        '<button class="btn-a danger" onclick="delUser(' + i + ')">Xoá</button>' +
         '</td></tr>';
     }).join('');
 
@@ -181,18 +178,11 @@
     if (!/^[A-Za-z0-9_.]{3,60}$/.test(n)) { toast('Tên đăng nhập 3-60 ký tự, không dấu.'); return; }
     if (p.length < 6) { toast('Mật khẩu tối thiểu 6 ký tự.'); return; }
     if (CloneAuth.getUser(n)) { toast('Tên đăng nhập đã tồn tại.'); return; }
-    var saved = currentSession();
-    var r = CloneAuth.register(n, '', p);
-    if (!r.ok) { toast(r.msg); return; }
-    var arr = CloneAuth.users();
-    var u = arr[arr.length - 1];
-    u.role = role; u.vip = role === 'admin' ? 9 : 0; u.keyExp = role === 'admin' ? Date.now() + 3650 * 864e5 : 0;
+    CloneAuth.users().push({ username: n, email: '', pass: pwHash(p), role: role, vip: role === 'admin' ? 9 : 0, keyExp: role === 'admin' ? Date.now() + 3650 * 864e5 : 0, created: Date.now() });
     CloneAuth.save();
-    if (saved) localStorage.setItem('t24h_session', JSON.stringify(saved));
     $('newUName').value = ''; $('newUPass').value = '';
     render(); toast('Đã tạo tài khoản ' + n);
   };
-  function currentSession() { try { return JSON.parse(localStorage.getItem('t24h_session')); } catch (e) { return null; } }
   window.toggleVip = function (i) { var u = CloneAuth.users()[i]; u.vip = Number(u.vip) > 0 ? 0 : 1; CloneAuth.save(); render(); toast('Đã cập nhật VIP cho ' + u.username); };
   window.extendKey = function (i, days) { var u = CloneAuth.users()[i]; u.keyExp = Math.max(Number(u.keyExp) || 0, Date.now()) + days * 864e5; CloneAuth.save(); render(); toast('Đã gia hạn key ' + u.username); };
   window.resetPw = function (i) {

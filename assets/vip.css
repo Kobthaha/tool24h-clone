@@ -1,0 +1,165 @@
+/* ============================================================
+   VIP STORE — giao diện gian hàng tool VIP (v38)
+   Giữ nguyên bố cục chung của web, chỉ làm mới phần VIP.
+   ============================================================ */
+.vip-wrap { padding-bottom: 40px; }
+
+.vip-hero{
+  position:relative; display:grid; grid-template-columns:1.35fr .8fr; gap:18px;
+  margin-top:16px; padding:26px; border-radius:22px; overflow:hidden;
+  border:1px solid rgba(255,255,255,.10);
+  background:
+    radial-gradient(900px 340px at 8% -10%, rgba(110,231,255,.22), transparent 60%),
+    radial-gradient(700px 300px at 95% 0%, rgba(255,196,87,.16), transparent 62%),
+    linear-gradient(140deg, rgba(14,18,32,.96), rgba(9,12,22,.98));
+  box-shadow:0 22px 60px rgba(0,0,0,.42);
+}
+.vip-hero:before{
+  content:""; position:absolute; inset:-2px; pointer-events:none;
+  background:repeating-linear-gradient(115deg, rgba(255,255,255,.035) 0 2px, transparent 2px 9px);
+  opacity:.5;
+}
+.vip-hero-in{ position:relative; z-index:1; }
+.vip-chip{
+  display:inline-flex; align-items:center; gap:8px; font-size:12px; font-weight:800;
+  letter-spacing:.14em; padding:7px 13px; border-radius:999px; color:#7ef3ff;
+  border:1px solid rgba(126,243,255,.38); background:rgba(126,243,255,.08);
+}
+.vip-hero h1{ margin:14px 0 8px; font-size:clamp(26px,4.4vw,42px); line-height:1.08; font-weight:900; letter-spacing:-.02em; }
+.vip-hero h1 span{ background:linear-gradient(95deg,#6ee7ff,#a78bfa 45%,#ffc457); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.vip-hero p{ max-width:56ch; opacity:.76; line-height:1.65; margin:0; font-size:14.5px; }
+.vip-hero-act{ display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
+.vip-hero-card{
+  position:relative; z-index:1; align-self:start; padding:16px; border-radius:18px;
+  border:1px solid rgba(255,255,255,.10); background:rgba(255,255,255,.035); backdrop-filter:blur(6px);
+}
+.vip-hero-card .vk{ display:flex; justify-content:space-between; gap:10px; padding:9px 0; border-bottom:1px dashed rgba(255,255,255,.09); font-size:13.5px; }
+.vip-hero-card .vk:last-child{ border-bottom:0; }
+.vip-hero-card .vk span{ opacity:.6; }
+.vip-hero-card .vk b{ font-weight:800; }
+.vip-hero-card .vk b.pri{ color:#ffc457; }
+.vip-hero-card .vk b.ok{ color:#4ade80; }
+.vip-hero-card .vk b.bad{ color:#fb7185; }
+
+.vbtn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  padding:11px 18px; border-radius:13px; font-weight:800; font-size:13.5px; cursor:pointer;
+  border:1px solid rgba(255,255,255,.14); background:rgba(255,255,255,.05); color:inherit;
+  text-decoration:none; transition:.18s transform,.18s box-shadow,.18s background;
+}
+.vbtn:hover{ transform:translateY(-2px); background:rgba(255,255,255,.09); }
+.vbtn-pri{ border:0; color:#05121a; background:linear-gradient(95deg,#6ee7ff,#8ef0c6 55%,#ffc457); box-shadow:0 12px 28px rgba(110,231,255,.22); }
+.vbtn-pri:hover{ box-shadow:0 16px 34px rgba(110,231,255,.34); }
+.vbtn.big{ width:100%; padding:14px 18px; font-size:15px; margin-top:12px; }
+.vbtn.sm{ padding:6px 11px; font-size:12px; border-radius:9px; }
+.vbtn.bad{ color:#fb7185; border-color:rgba(251,113,133,.38); }
+.vbtn[disabled]{ opacity:.5; cursor:not-allowed; transform:none; }
+
+.vip-sec{ display:flex; align-items:center; gap:14px; margin:26px 0 14px; }
+.vip-sec h2{ margin:0; font-size:15px; font-weight:900; letter-spacing:.16em; }
+.vip-sec i{ flex:1; height:1px; background:linear-gradient(90deg, rgba(110,231,255,.5), transparent); }
+
+.vip-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:16px; }
+.vcard{
+  display:block; border-radius:18px; overflow:hidden; text-decoration:none; color:inherit;
+  border:1px solid rgba(255,255,255,.09); background:rgba(255,255,255,.035);
+  transition:.2s transform,.2s border-color,.2s box-shadow;
+}
+.vcard:hover{ transform:translateY(-5px); border-color:rgba(110,231,255,.45); box-shadow:0 20px 40px rgba(0,0,0,.4); }
+.vthumb{ position:relative; aspect-ratio:16/10; background:linear-gradient(140deg,#0e1524,#131a2c); display:flex; align-items:center; justify-content:center; }
+.vthumb img{ width:100%; height:100%; object-fit:cover; display:block; }
+.vthumb.noimg:after,.vd-shot.noimg:after,.vm-img.noimg:after{
+  content:"Ảnh không tải được"; padding:12px; text-align:center; font-size:12px; opacity:.55;
+}
+.vph{ font-size:34px; opacity:.35; }
+.vbadge{
+  position:absolute; top:10px; left:10px; padding:5px 10px; border-radius:999px;
+  font-size:11px; font-weight:900; letter-spacing:.1em; color:#05121a;
+  background:linear-gradient(95deg,#ffc457,#ff8f6b);
+}
+.vbadge.own{ left:auto; right:10px; background:linear-gradient(95deg,#8ef0c6,#6ee7ff); }
+.vbadge.stat{ position:static; display:inline-block; margin-bottom:10px; }
+.vbody{ padding:13px 14px 15px; }
+.vbody h3{ margin:0 0 6px; font-size:15px; font-weight:800; }
+.vbody p{ margin:0; font-size:12.8px; opacity:.62; line-height:1.5; min-height:38px;
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.vfoot{ display:flex; align-items:center; justify-content:space-between; margin-top:12px; }
+.vprice s{ display:block; font-size:11.5px; opacity:.42; }
+.vprice b{ font-size:17px; font-weight:900; color:#ffc457; }
+.vsold{ font-size:11.5px; opacity:.5; }
+
+.vip-detail{ display:grid; grid-template-columns:1.5fr .9fr; gap:20px; margin-top:8px; align-items:start; }
+.vd-shot{ border-radius:20px; overflow:hidden; border:1px solid rgba(255,255,255,.09); background:#0e1524; aspect-ratio:16/9; display:flex; align-items:center; justify-content:center; }
+.vd-shot img{ width:100%; height:100%; object-fit:cover; }
+.vd-thumbs{ display:flex; gap:10px; overflow-x:auto; padding:12px 2px 2px; }
+.vd-thumbs img{ width:104px; height:66px; object-fit:cover; border-radius:11px; cursor:pointer; flex:none;
+  border:1px solid rgba(255,255,255,.10); transition:.18s; }
+.vd-thumbs img:hover{ border-color:#6ee7ff; transform:translateY(-2px); }
+.vd-text{ font-size:14px; line-height:1.75; opacity:.82; padding:16px 18px; border-radius:16px;
+  border:1px solid rgba(255,255,255,.08); background:rgba(255,255,255,.03); }
+.vd-buy{ position:sticky; top:14px; padding:20px; border-radius:20px;
+  border:1px solid rgba(255,255,255,.10);
+  background:linear-gradient(160deg, rgba(20,26,44,.95), rgba(10,14,25,.98));
+  box-shadow:0 18px 44px rgba(0,0,0,.4); }
+.vd-buy h1{ margin:0 0 8px; font-size:22px; font-weight:900; line-height:1.2; }
+.vd-short{ margin:0 0 12px; font-size:13px; opacity:.65; line-height:1.55; }
+.vd-price{ padding:12px 0; border-top:1px dashed rgba(255,255,255,.1); border-bottom:1px dashed rgba(255,255,255,.1); }
+.vd-price s{ font-size:12.5px; opacity:.45; margin-right:8px; }
+.vd-price b{ font-size:27px; font-weight:900; color:#ffc457; }
+.vd-kv{ display:flex; justify-content:space-between; padding:9px 0; font-size:13px; border-bottom:1px dashed rgba(255,255,255,.07); }
+.vd-kv span{ opacity:.58; }
+.vd-kv b.ok{ color:#4ade80; } .vd-kv b.bad{ color:#fb7185; }
+.vd-note{ font-size:12px; opacity:.55; margin:10px 0 8px; line-height:1.5; }
+
+.vip-empty{ text-align:center; padding:52px 18px; border-radius:20px; border:1px dashed rgba(255,255,255,.14); opacity:.6; }
+.vip-empty svg{ width:38px; height:38px; }
+.vip-mine{ display:grid; gap:12px; }
+.vm-row{ display:flex; align-items:center; gap:14px; padding:12px; border-radius:16px;
+  border:1px solid rgba(255,255,255,.09); background:rgba(255,255,255,.035); }
+.vm-img{ width:78px; height:52px; border-radius:11px; overflow:hidden; flex:none; background:#0e1524; display:flex; align-items:center; justify-content:center; }
+.vm-img img{ width:100%; height:100%; object-fit:cover; }
+.vm-i{ flex:1; min-width:0; }
+.vm-i b{ display:block; font-size:14px; }
+.vm-i span{ font-size:12px; opacity:.55; }
+
+.vip-cards{ display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; }
+.vstat{ padding:16px; border-radius:16px; border:1px solid rgba(255,255,255,.09); background:rgba(255,255,255,.035); }
+.vstat span{ display:block; font-size:12px; opacity:.55; margin-bottom:6px; }
+.vstat b{ font-size:20px; font-weight:900; color:#6ee7ff; }
+.vform .vrow{ display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; }
+.vform .field{ display:block; margin-bottom:12px; }
+.vform .lbl{ display:block; font-size:12px; opacity:.6; margin-bottom:6px; }
+.vform .inp{ width:100%; padding:11px 13px; border-radius:12px; font:inherit; color:inherit;
+  border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.04); }
+.vform textarea.inp{ resize:vertical; line-height:1.6; }
+.vchk{ display:inline-flex; align-items:center; gap:8px; font-size:13px; margin:6px 0 14px; }
+.vbtns{ display:flex; flex-wrap:wrap; gap:10px; }
+
+/* khu vực VIP nổi bật dưới Baccarat ở trang chủ */
+.vip-home{ margin-top:26px; padding:20px; border-radius:22px;
+  border:1px solid rgba(255,196,87,.22);
+  background:radial-gradient(700px 240px at 10% 0%, rgba(255,196,87,.14), transparent 62%), rgba(255,255,255,.03); }
+.vip-home-h{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px; }
+.vip-home-h h2{ margin:0; font-size:18px; font-weight:900; }
+.vip-home-h p{ margin:4px 0 0; font-size:13px; opacity:.6; }
+
+@media (max-width: 900px){
+  .vip-hero{ grid-template-columns:1fr; padding:20px; }
+  .vip-detail{ grid-template-columns:1fr; }
+  .vd-buy{ position:static; }
+}
+@media (max-width: 560px){
+  .vip-home{ padding:14px; }
+  .vip-home-h{ align-items:stretch; }
+  .vip-home-h .vbtn{ width:100%; }
+  .vip-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .vcard{ min-width:0; }
+  .vbody{ padding:10px; }
+  .vbody h3{ font-size:13px; overflow-wrap:anywhere; }
+  .vbody p{ min-height:34px; font-size:11.5px; }
+  .vprice b{ font-size:14px; }
+  .vsold{ font-size:10px; }
+}
+@media (max-width: 360px){
+  .vip-grid{ grid-template-columns:1fr; }
+}

@@ -1,0 +1,25 @@
+/* v74 · CHỐNG LAG — không xoá gì, chỉ giảm hiệu ứng nặng cho GPU */
+html{scroll-behavior:auto}
+@media (max-width:900px),(pointer:coarse){
+  *,*::before,*::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  body::before,body::after{animation:none!important}
+  .card,.tl-card,.btn,.modal{box-shadow:0 2px 8px rgba(0,0,0,.25)!important}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+.apb-pick{will-change:transform}
+/* v74.1 · combobox chọn game không bị cắt / trồi */
+.game-hub,.game-picker,[data-game-picker]{overflow:visible!important;contain:none!important}
+.game-picker{position:relative;z-index:30}
+.game-picker [class*="menu"],.game-picker [class*="list"],.game-picker [class*="drop"]{z-index:40}
+
+/* v74.3 · khung dự đoán: hiện đủ khung giờ + đếm ngược */
+.apb-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 6px;min-width:0}
+#robotSession,.apb-sid{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;max-width:100%!important;word-break:break-word;line-height:1.25;font-size:clamp(12px,3.2vw,15px)}
+#aiPredBox,.robot-card{height:auto!important;min-height:0;overflow:visible!important}
+/* v74.3 · combobox: menu xổ xuống dưới nút, không đè lên nút và không bị khung che */
+.game-select-shell{position:relative;z-index:50}
+section:has(.game-picker),.wrap:has(.game-picker){overflow:visible!important;position:relative;z-index:5}
+.game-select-menu.gp-floating{box-sizing:border-box;padding:7px;border:1px solid var(--line);border-radius:14px;background:var(--panel);box-shadow:0 24px 54px -22px rgba(0,0,0,.7);overscroll-behavior:contain}
+.gk-banner{display:block;margin:0 0 16px;border-radius:14px;overflow:hidden;border:1px solid var(--line)}.gk-banner img{display:block;width:100%;height:auto;max-height:260px;object-fit:cover}

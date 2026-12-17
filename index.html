@@ -82,15 +82,11 @@
       </div>
   <div class="hdr-actions">
             <button class="icobtn theme-toggle" type="button" onclick="toggleTheme()" title="Chuyển sang giao diện sáng" aria-label="Đổi giao diện sáng / tối" aria-pressed="true"><span data-theme-ico=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"></path></svg></span></button>
-          <a class="authbtn" href="login.html">Đăng nhập</a>
-      <a class="authbtn pri" href="login.html?tab=register">Đăng ký</a>
-      </div>
+          </div>
 </div></header>
 <nav class="gbar" aria-label="Thanh nhanh">
-  <a class="gb reg" href="login.html?tab=register"><svg class="ic " width="1.15em" height="1.15em" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"></path></svg><span>ĐĂNG KÝ</span></a>
   <a class="gb sup" href="https://t.me/auzacte" target="_blank" rel="noopener"><span class="gb-t">💬 HỖ TRỢ</span><small>24/7</small></a>
-  <a class="gb log" href="login.html"><svg class="ic " width="1.15em" height="1.15em" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5"></path><path d="M10 17l5-5-5-5"></path><path d="M15 12H3"></path></svg><span>ĐĂNG NHẬP</span></a>
-</nav>
+  </nav>
 <script>/* v83: header luôn bám theo khi cuộn */(function(){var h=document.querySelector('header.hdr');if(!h)return;h.classList.add('hdr-fix');function f(){document.body.style.paddingTop=(h.offsetHeight-6)+'px'}f();addEventListener('resize',f);addEventListener('load',f);})();</script>
 <div class="wrap">
     <aside class="home-notice t-blue" aria-label="Thông báo quan trọng">
@@ -497,9 +493,7 @@
     </div>
   </section>
 
-  <script>/* chưa đăng nhập: bấm game -> hiện khung đăng nhập */
-  document.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('.cu-card');if(!c)return;e.preventDefault();e.stopPropagation();
-    if(window.authTab&&document.getElementById('m-auth')){authTab('login');}else{location.href='login.html';}},true);</script>  <script>(function(){
+  <script>(function(){
     var q=document.getElementById('cuQ'),cat='all',none=document.getElementById('cuNone');
     function run(){var t=(q.value||'').trim().toLowerCase(),any=false;
       document.querySelectorAll('[data-cu-sec]').forEach(function(s){var show=0;
@@ -514,78 +508,6 @@
     if(ck){var f=function(){var d=new Date();ck.textContent=[d.getHours(),d.getMinutes(),d.getSeconds()].map(function(n){return(n<10?'0':'')+n}).join(':');};f();setInterval(f,1000);}
   })();</script>
     </div>
-<div class="mask auth-mask " id="m-auth"><div class="modal auth-box">
-  <button class="auth-x" type="button" onclick="closeModal('m-auth')" aria-label="Đóng"><svg class="ic " width="1.15em" height="1.15em" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
-  <div class="auth-side">
-    <div class="auth-mark"><span>To</span></div>
-    <h4>Tool24h</h4>
-    <p>Hệ thống công cụ phân tích &amp; dự đoán realtime.</p>
-    <ul class="auth-feat">
-      <li><svg class="ic " width="1.15em" height="1.15em" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11l-1 8.5L19.5 10H13Z"></path></svg> Dự đoán cập nhật từng phiên</li>
-      <li><svg class="ic " width="1.15em" height="1.15em" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2.5"></rect><path d="M8 10V7.5a4 4 0 0 1 8 0V10"></path></svg> Bảo mật phiên đăng nhập</li>
-      <li><svg class="ic " width="1.15em" height="1.15em" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M9 9.5h5M9 12h6M11 7v10"></path></svg> Nạp tiền &amp; mua key tự động</li>
-    </ul>
-    <span class="auth-side-note">Hỗ trợ 24/7 qua Telegram</span>
-  </div>
-  <div class="auth-main">
-    <div class="auth-switch" role="tablist">
-      <button type="button" class="tabx on" id="tab-login" onclick="authTab('login')">ĐĂNG NHẬP</button>
-      <button type="button" class="tabx " id="tab-register" onclick="authTab('register')">ĐĂNG KÝ</button>
-      <i class="auth-ink "></i>
-    </div>
-        <div class="auth-msg " id="auth-msg"></div>
-
-    <form id="form-login" class="auth-form" method="post" action="index.html?p=login" style="display:block" novalidate="novalidate">
-      <input type="hidden" name="_csrf" value="1994ff60047fde354bb92a4d00711b185d5988ca2791cd398f387c1fdb0b702d">      <h3>Chào mừng trở lại 👋</h3>
-      <p class="auth-sub">Đăng nhập để tiếp tục phiên làm việc của bạn.</p>
-      <label class="auth-field"><span><svg class="ic " width="1.15em" height="1.15em" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"></path></svg> Tên đăng nhập</span>
-        <input class="inp" name="username" placeholder="Nhập tên đăng nhập" required="" maxlength="60" autocomplete="username"></label>
-      <label class="auth-field"><span><svg class="ic " width="1.15em" height="1.15em" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2.5"></rect><path d="M8 10V7.5a4 4 0 0 1 8 0V10"></path></svg> Mật khẩu</span>
-        <span class="auth-pw"><input class="inp" type="password" name="password" id="pw-login" placeholder="Nhập mật khẩu" required="" autocomplete="current-password">
-          <button type="button" class="auth-eye" onclick="pwToggle('pw-login',this)" aria-label="Hiện mật khẩu"><svg class="ic " width="1.15em" height="1.15em" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z"></path><circle cx="12" cy="12" r="2.8"></circle></svg></button></span></label>
-      <div class="auth-row">
-        <label class="switch"><input type="checkbox" name="remember" value="1" checked=""><b></b><span>Ghi nhớ 30 ngày</span></label>
-        <a class="auth-link" href="https://t.me/auzacte" target="_blank" rel="noopener">Quên mật khẩu?</a>
-      </div>
-      <button class="btn btn-primary btn-lg auth-submit"><svg class="ic " width="1.15em" height="1.15em" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5"></path><path d="M10 17l5-5-5-5"></path><path d="M15 12H3"></path></svg> ĐĂNG NHẬP</button>
-      <p class="auth-foot">Chưa có tài khoản? <a href="#" onclick="authTab('register');return false;"><b>Đăng ký miễn phí</b></a></p>
-    </form>
-
-    <form id="form-register" class="auth-form" method="post" action="index.html?p=register" style="display:none" novalidate="novalidate">
-      <input type="hidden" name="_csrf" value="1994ff60047fde354bb92a4d00711b185d5988ca2791cd398f387c1fdb0b702d">      <h3>Tạo tài khoản mới</h3>
-      <p class="auth-sub">Chỉ mất 15 giây, không cần xác minh email.</p>
-      <label class="auth-field"><span><svg class="ic " width="1.15em" height="1.15em" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"></path></svg> Tên đăng nhập</span>
-        <input class="inp" name="username" placeholder="3-60 ký tự, không dấu" required="" minlength="3" maxlength="60" autocomplete="username"></label>
-      <label class="auth-field"><span><svg class="ic " width="1.15em" height="1.15em" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"></rect><path d="M3.5 7l8.5 6 8.5-6"></path></svg> Email <i>(không bắt buộc)</i></span>
-        <input class="inp" type="email" name="email" placeholder="email@example.com" autocomplete="email"></label>
-      <label class="auth-field"><span><svg class="ic " width="1.15em" height="1.15em" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2.5"></rect><path d="M8 10V7.5a4 4 0 0 1 8 0V10"></path></svg> Mật khẩu</span>
-        <span class="auth-pw"><input class="inp" type="password" name="password" id="pw-reg" placeholder="Tối thiểu 6 ký tự" required="" minlength="6" autocomplete="new-password" oninput="pwMeter(this.value)">
-          <button type="button" class="auth-eye" onclick="pwToggle('pw-reg',this)" aria-label="Hiện mật khẩu"><svg class="ic " width="1.15em" height="1.15em" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z"></path><circle cx="12" cy="12" r="2.8"></circle></svg></button></span></label>
-      <div class="pw-meter"><i id="pwBar"></i><span id="pwTxt">Độ mạnh mật khẩu</span></div>
-      <label class="switch auth-agree"><input type="checkbox" name="agree" required=""><b></b><span>Tôi đồng ý với điều khoản sử dụng dịch vụ</span></label>
-      <button class="btn btn-ok btn-lg auth-submit"><svg class="ic " width="1.15em" height="1.15em" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"></path></svg> ĐĂNG KÝ NGAY</button>
-      <p class="auth-foot">Đã có tài khoản? <a href="#" onclick="authTab('login');return false;"><b>Đăng nhập</b></a></p>
-    </form>
-  </div>
-</div></div>
-<script>/* v76 FIX3: điều khiển khung đăng nhập độc lập, không phụ thuộc file JS khác */
-(function(){function q(i){return document.getElementById(i)}
-function clean(){try{var u=new URL(location.href);u.searchParams.delete('login');u.searchParams.delete('tab');history.replaceState(null,'',u)}catch(e){}}
-window.authTab=function(w){['login','register'].forEach(function(k){var f=q('form-'+k),t=q('tab-'+k);if(f)f.style.display=k===w?'block':'none';if(t)t.classList.toggle('on',k===w)});var m=q('m-auth');if(m&&!m.classList.contains('on'))m.classList.add('on');};
-var oc=window.closeModal;window.closeModal=function(id){var m=q(id);if(m)m.classList.remove('on');if(id==='m-auth')clean();if(oc&&oc!==window.closeModal)try{oc(id)}catch(e){}};
-document.addEventListener('keydown',function(e){if(e.key==='Escape'){var m=q('m-auth');if(m&&m.classList.contains('on'))window.closeModal('m-auth')}});
-document.addEventListener('click',function(e){var m=q('m-auth');if(m&&e.target===m)window.closeModal('m-auth');
-var a=e.target.closest&&e.target.closest('a[href*="login=1"]');if(a&&m){e.preventDefault();window.authTab(/tab=register/.test(a.getAttribute('href'))?'register':'login');}});
-/* v80: báo lỗi rõ ràng thay vì bấm nút không có phản hồi */
-function say(t){var b=q('auth-msg');if(b){b.textContent=t;b.classList.toggle('on',!!t)}}
-['form-login','form-register'].forEach(function(id){var f=q(id);if(!f)return;f.setAttribute('novalidate','novalidate');
-f.addEventListener('submit',function(ev){var u=f.querySelector('[name=username]'),p=f.querySelector('[name=password]'),g=f.querySelector('[name=agree]'),msg='';
-var uv=(u&&u.value||'').trim();if(!uv)msg='Vui lòng nhập tên đăng nhập.';else if(id==='form-register'&&!/^[a-zA-Z0-9_.]{3,60}$/.test(uv))msg='Tên đăng nhập 3-60 ký tự, chỉ chữ không dấu, số, _ hoặc .';
-else if(!p||!p.value)msg='Vui lòng nhập mật khẩu.';else if(id==='form-register'&&p.value.length<6)msg='Mật khẩu tối thiểu 6 ký tự.';
-else if(id==='form-register'){var em=f.querySelector('[name=email]');if(em&&em.value&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value))msg='Email không hợp lệ.';else if(g&&!g.checked)msg='Bạn cần tick đồng ý điều khoản sử dụng.';}
-if(msg){ev.preventDefault();say(msg);return;}say('');var bt=f.querySelector('.auth-submit');if(bt){bt.disabled=true;bt.style.opacity='.7';bt.lastChild&&(bt.lastChild.textContent=' ĐANG XỬ LÝ...');}});});
-var ot=window.authTab;window.authTab=function(w){say('');ot(w);var ink=document.querySelector('#m-auth .auth-ink');if(ink)ink.classList.toggle('r',w==='register');};
-})();</script>
 <div class="dmask" id="dMask" onclick="cntMenu(0)"></div>
 <aside class="drawer" id="dNav" aria-label="Điều hướng">
   <div class="dhead">
@@ -593,7 +515,7 @@ var ot=window.authTab;window.authTab=function(w){say('');ot(w);var ink=document.
     <button class="dclose" type="button" onclick="cntMenu(0)" aria-label="Đóng"><svg class="ic " width="1.15em" height="1.15em" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
   </div>
     <div class="dsec">Chuyển trang</div>
-  <div class="dlist"><a class="on" href="index.html"><span class="ib"><svg class="ic " width="1.15em" height="1.15em" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V21h14V9.5"></path><path d="M9.5 21v-6h5v6"></path></svg></span><span>Trang chủ</span></a><a class="" href="login.html"><span class="ib"><svg class="ic " width="1.15em" height="1.15em" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5"></path><path d="M10 17l5-5-5-5"></path><path d="M15 12H3"></path></svg></span><span>Đăng nhập</span><em class="nt59 nt59-purple">LOGIN</em></a><a class="" href="login.html?tab=register"><span class="ib"><svg class="ic " width="1.15em" height="1.15em" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"></path></svg></span><span>Đăng ký</span></a></div>    <div class="dsec">Khác</div><div class="dlist"><a class="" href="https://t.me/auzacte" target="_blank" rel="noopener"><span class="ib"><svg class="ic " width="1.15em" height="1.15em" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.3c-.7.4-1.1 1-1.1 1.9"></path><path d="M12 17.2h.01"></path></svg></span><span>Hỗ trợ</span><em class="nt59 nt59-blue">SUPPORT</em></a></div>  <div class="dfoot">Tool24h · v79</div>
+  <div class="dlist"><a class="on" href="index.html"><span class="ib"><svg class="ic " width="1.15em" height="1.15em" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V21h14V9.5"></path><path d="M9.5 21v-6h5v6"></path></svg></span><span>Trang chủ</span></a></div>    <div class="dsec">Khác</div><div class="dlist"><a class="" href="https://t.me/auzacte" target="_blank" rel="noopener"><span class="ib"><svg class="ic " width="1.15em" height="1.15em" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.3c-.7.4-1.1 1-1.1 1.9"></path><path d="M12 17.2h.01"></path></svg></span><span>Hỗ trợ</span><em class="nt59 nt59-blue">SUPPORT</em></a></div>  <div class="dfoot">Tool24h · v79</div>
 </aside>
 <script>
 window.cntMenu=function(open){

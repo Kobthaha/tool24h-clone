@@ -1,0 +1,70 @@
+/* ============================================================
+ *  v61 · CHẾ ĐỘ BẺ (REVERSE MODE) — nút trong bảng Lịch sử dự đoán
+ * ============================================================ */
+.flipm{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:12px 14px;margin:2px 0 4px;border-radius:16px;
+  background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.02));
+  border:1px solid rgba(255,255,255,.10);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 8px 18px -12px rgba(0,0,0,.65);
+}
+.flipm.on{
+  border-color:rgba(248,113,113,.55);
+  background:linear-gradient(160deg,rgba(248,113,113,.16),rgba(248,113,113,.04));
+}
+.flipm-txt{display:flex;flex-direction:column;gap:3px;min-width:0}
+.flipm-txt b{font-size:14px;letter-spacing:.3px}
+.flipm-txt small{font-size:11.5px;line-height:1.45;opacity:.72}
+.flipm-btn{
+  flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;
+  padding:7px 12px 7px 8px;border-radius:999px;cursor:pointer;
+  border:1px solid rgba(255,255,255,.18);
+  background:rgba(255,255,255,.05);color:inherit;
+  font-weight:800;font-size:11.5px;letter-spacing:.6px;
+  transition:transform .15s ease,background .2s ease,border-color .2s ease;
+}
+.flipm-btn:hover{transform:translateY(-1px)}
+.flipm-btn:active{transform:translateY(1px)}
+.flipm-btn[disabled]{opacity:.6;cursor:progress}
+.flipm-knob{
+  position:relative;width:34px;height:18px;border-radius:999px;
+  background:rgba(255,255,255,.16);transition:background .2s ease;
+}
+.flipm-knob:before{
+  content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;
+  background:#e6eaf0;box-shadow:0 1px 3px rgba(0,0,0,.5);
+  transition:transform .2s cubic-bezier(.4,1.4,.5,1);
+}
+.flipm.on .flipm-knob{background:rgba(248,113,113,.85)}
+.flipm.on .flipm-knob:before{transform:translateX(16px)}
+.flipm.on .flipm-btn{border-color:rgba(248,113,113,.6);background:rgba(248,113,113,.14);color:#ffd9d9}
+
+/* huy hiệu nổi khi đang bật chế độ bẻ */
+.flip-badge{
+  position:fixed;left:12px;bottom:14px;z-index:9998;
+  display:inline-flex;align-items:center;gap:7px;
+  padding:8px 13px;border-radius:999px;
+  background:linear-gradient(140deg,#7f1d1d,#b91c1c);
+  color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.6px;
+  border:1px solid rgba(255,255,255,.22);
+  box-shadow:0 10px 24px -10px rgba(185,28,28,.9);
+  animation:flipBadgeIn .3s ease;
+}
+.flip-badge i{width:7px;height:7px;border-radius:50%;background:#fff;animation:flipBlink 1.2s infinite}
+@keyframes flipBadgeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes flipBlink{50%{opacity:.25}}
+
+.flip-toast{
+  position:fixed;left:50%;bottom:76px;transform:translateX(-50%);z-index:100000;
+  max-width:86vw;padding:11px 16px;border-radius:14px;
+  background:rgba(12,16,22,.96);color:#eef3f9;font-size:13px;line-height:1.45;
+  border:1px solid rgba(255,255,255,.14);box-shadow:0 14px 34px -14px rgba(0,0,0,.9);
+  animation:flipBadgeIn .22s ease;
+}
+@media (max-width:520px){
+  .flipm{flex-direction:column;align-items:stretch}
+  .flipm-btn{align-self:flex-start}
+}
+@media (prefers-reduced-motion:reduce){
+  .flipm-btn,.flipm-knob:before,.flip-badge,.flip-toast{transition:none;animation:none}
+}

@@ -35,44 +35,17 @@
     write(U_KEY, users);
   }
 
-  /* ---------- auth ---------- */
+  /* ---------- auth removed: site runs open, no login ---------- */
   function getUser(name) { var u = users.filter(function (x) { return x.username.toLowerCase() === String(name || '').toLowerCase(); })[0]; return u || null; }
   function saveUsers() { write(U_KEY, users); }
-  function session() { return read(S_KEY, null); }
-  function current() { var s = session(); return s ? getUser(s.username) : null; }
-  function keyOk(u) { return !!u && (u.role === 'admin' || Number(u.vip) > 0 || Number(u.keyExp || 0) > Date.now()); }
 
   var Auth = {
-    current: function () { return current(); },
-    keyOk: keyOk,
-    login: function (name, pass) {
-      var u = getUser(name);
-      if (!u) return { ok: false, msg: 'Tài khoản không tồn tại.' };
-      if (u.pass !== hash(pass)) return { ok: false, msg: 'Sai mật khẩu.' };
-      write(S_KEY, { username: u.username, at: Date.now() });
-      return { ok: true, user: u };
-    },
-    register: function (name, email, pass) {
-      name = String(name || '').trim();
-      if (!/^[A-Za-z0-9_.]{3,60}$/.test(name)) return { ok: false, msg: 'Tên đăng nhập 3-60 ký tự, không dấu.' };
-      if (getUser(name)) return { ok: false, msg: 'Tên đăng nhập đã tồn tại.' };
-      if (String(pass || '').length < 6) return { ok: false, msg: 'Mật khẩu tối thiểu 6 ký tự.' };
-      users.push({ username: name, email: String(email || ''), pass: hash(pass), role: 'user', vip: 0, keyExp: 0, created: Date.now() });
-      saveUsers();
-      write(S_KEY, { username: name, at: Date.now() });
-      return { ok: true };
-    },
-    logout: function () { try { localStorage.removeItem(S_KEY); } catch (e) {} location.href = 'index.html'; },
     users: function () { return users; },
     save: saveUsers,
     getUser: getUser
   };
   window.CloneAuth = Auth;
-  window.__cloneKeyState = function () {
-    var u = current();
-    if (!u) return { logged: false, ok: false, reason: 'login' };
-    return { logged: true, ok: keyOk(u), reason: keyOk(u) ? 'none' : 'nokey' };
-  };
+  window.__cloneKeyState = function () { return { logged: true, ok: true, reason: 'none' }; };
 
   /* ---------- deterministic simulation ---------- */
   function h32(str) {
@@ -154,7 +127,6 @@
     var u = new URL(url, location.href);
     var a = u.searchParams.get('a') || '';
     var port = Number(u.searchParams.get('port') || 1);
-    var user = current();
     switch (a) {
       case 'predict': return json(sim(port, u.searchParams.get('table')));
       case 'brain': {
@@ -208,37 +180,16 @@
     return origFetch ? origFetch(input, init) : Promise.reject(new Error('no fetch'));
   };
 
-  /* ---------- form intercept (login/register modal on index) ---------- */
-  document.addEventListener('submit', function (ev) {
-    var f = ev.target;
-    if (!f || !f.id) return;
-    var r;
-    if (f.id === 'form-login') {
-      ev.preventDefault(); ev.stopImmediatePropagation();
-      r = Auth.login(f.elements.username.value, f.elements.password.value);
-      if (r.ok) { location.href = r.user.role === 'admin' ? 'admin.html' : 'index.html'; }
-      else { var m = document.getElementById('auth-msg'); if (m) { m.textContent = r.msg; m.classList.add('on'); } }
-    } else if (f.id === 'form-register') {
-      ev.preventDefault(); ev.stopImmediatePropagation();
-      r = Auth.register(f.elements.username.value, f.elements.email ? f.elements.email.value : '', f.elements.password.value);
-      if (r.ok) { location.reload(); }
-      else { var m2 = document.getElementById('auth-msg'); if (m2) { m2.textContent = r.msg; m2.classList.add('on'); } }
-    }
-  }, true);
-
-  /* ---------- header + announcement sync ---------- */
+  /* ---------- header + announcement sync (no login UI) ---------- */
   function syncUI() {
-    var u = current();
+    document.querySelectorAll('#m-auth, .authbtn, .gb.reg, .gb.log, a[href*="login.html"]').forEach(function (n) {
+      if (n && n.parentNode) n.parentNode.removeChild(n);
+    });
     var acts = document.querySelector('.hdr-actions');
-    if (acts) {
-      if (u) {
-        acts.innerHTML =
-          (u.role === 'admin' ? '<a class="authbtn" href="admin.html">Quản trị</a>' : '') +
-          '<span class="authbtn pri" title="' + (keyOk(u) ? 'Key đang hoạt động' : 'Chưa có key') + '">' + u.username + '</span>' +
-          '<a class="authbtn" href="#" onclick="CloneAuth.logout();return false;">Đăng xuất</a>';
-      } else {
-        acts.innerHTML = '<a class="authbtn" href="login.html">Đăng nhập</a><a class="authbtn pri" href="login.html?tab=register">Đăng ký</a>';
-      }
+    if (acts && !acts.querySelector('a[href="admin.html"]')) {
+      var adm = document.createElement('a');
+      adm.className = 'authbtn'; adm.href = 'admin.html'; adm.textContent = 'Quản trị';
+      acts.appendChild(adm);
     }
     if (cfg.announcement) {
       var cand = document.querySelectorAll('.announce p, [class*=announce] p, .thongbao p');

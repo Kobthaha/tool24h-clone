@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark" data-d="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đăng nhập · Tool24h</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/theme-aurora.css">
+<link rel="stylesheet" href="assets/glass.css">
+<script src="assets/clone-shim.js"></script>
+<style>
+  html,body{min-height:100%;margin:0;background:#070d1c;color:#e8eefc;font-family:'DM Sans',system-ui,sans-serif}
+  body{display:flex;align-items:center;justify-content:center;padding:24px;
+    background:radial-gradient(900px 500px at 20% 0%,#14275a 0%,transparent 60%),radial-gradient(700px 500px at 100% 100%,#0b2a4d 0%,transparent 55%),#070d1c}
+  .lg-card{width:100%;max-width:420px;background:rgba(15,26,52,.86);border:1px solid rgba(120,160,255,.18);border-radius:20px;padding:28px;box-shadow:0 30px 80px rgba(0,0,0,.45);backdrop-filter:blur(12px)}
+  .lg-logo{display:block;width:180px;margin:0 auto 14px}
+  .lg-tabs{display:flex;gap:8px;background:rgba(255,255,255,.04);padding:5px;border-radius:12px;margin-bottom:18px}
+  .lg-tabs button{flex:1;border:0;background:transparent;color:#93a6c6;font-weight:600;padding:10px;border-radius:9px;cursor:pointer;font-size:14px}
+  .lg-tabs button.on{background:linear-gradient(135deg,#2563eb,#5b9bff);color:#fff}
+  .lg-field{display:block;margin-bottom:14px}
+  .lg-field span{display:block;font-size:13px;color:#a9bbd8;margin-bottom:6px}
+  .lg-field input{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:10px;border:1px solid rgba(130,165,255,.22);background:rgba(8,15,32,.8);color:#fff;font-size:15px;outline:0}
+  .lg-field input:focus{border-color:#5b9bff;box-shadow:0 0 0 3px rgba(91,155,255,.18)}
+  .lg-btn{width:100%;padding:13px;border:0;border-radius:11px;background:linear-gradient(135deg,#2563eb,#5b9bff);color:#fff;font-weight:700;font-size:15px;cursor:pointer;margin-top:6px}
+  .lg-btn:disabled{opacity:.6;cursor:wait}
+  .lg-msg{min-height:20px;margin:12px 0 0;font-size:13px;text-align:center;color:#f87171}
+  .lg-msg.ok{color:#4ade80}
+  .lg-foot{margin-top:16px;text-align:center;font-size:13px;color:#8fa2c2}
+  .lg-foot a{color:#5b9bff;text-decoration:none;font-weight:600}
+  .lg-note{margin-top:14px;font-size:12px;color:#6f82a1;text-align:center;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="lg-card">
+  <img class="lg-logo" src="assets/img/cnt-logo.png" alt="Tool24h">
+  <div class="lg-tabs">
+    <button type="button" id="tabLogin" class="on">Đăng nhập</button>
+    <button type="button" id="tabReg">Đăng ký</button>
+  </div>
+  <form id="fLogin" autocomplete="on">
+    <label class="lg-field"><span>Tên đăng nhập</span><input name="username" required autocomplete="username" placeholder="Nhập tên đăng nhập"></label>
+    <label class="lg-field"><span>Mật khẩu</span><input name="password" type="password" required autocomplete="current-password" placeholder="Nhập mật khẩu"></label>
+    <button type="submit" class="lg-btn" id="bLogin">ĐĂNG NHẬP</button>
+  </form>
+  <form id="fReg" style="display:none" autocomplete="on">
+    <label class="lg-field"><span>Tên đăng nhập (3-60 ký tự, không dấu)</span><input name="username" required minlength="3" maxlength="60" autocomplete="username" placeholder="vd: nguyenvana"></label>
+    <label class="lg-field"><span>Email (không bắt buộc)</span><input name="email" type="email" autocomplete="email" placeholder="email@example.com"></label>
+    <label class="lg-field"><span>Mật khẩu (tối thiểu 6 ký tự)</span><input name="password" type="password" required minlength="6" autocomplete="new-password" placeholder="••••••••"></label>
+    <button type="submit" class="lg-btn" id="bReg">ĐĂNG KÝ NGAY</button>
+  </form>
+  <p class="lg-msg" id="msg"></p>
+  <div class="lg-foot"><a href="index.html">← Về trang chủ</a></div>
+  <p class="lg-note">Bản demo tĩnh: tài khoản lưu cục bộ trong trình duyệt (localStorage).<br>Tài khoản quản trị mặc định: <b>admin</b> / <b>Admin@2026</b></p>
+</div>
+<script>
+(function () {
+  var msg = document.getElementById('msg');
+  var tabLogin = document.getElementById('tabLogin'), tabReg = document.getElementById('tabReg');
+  var fLogin = document.getElementById('fLogin'), fReg = document.getElementById('fReg');
+  function show(which) {
+    var reg = which === 'register';
+    tabLogin.classList.toggle('on', !reg); tabReg.classList.toggle('on', reg);
+    fLogin.style.display = reg ? 'none' : ''; fReg.style.display = reg ? '' : 'none';
+    msg.textContent = ''; msg.className = 'lg-msg';
+  }
+  tabLogin.onclick = function () { show('login'); };
+  tabReg.onclick = function () { show('register'); };
+  if (/(\?|&)tab=register/.test(location.search)) show('register');
+  if (window.CloneAuth && CloneAuth.current()) {
+    /* already signed in */
+  }
+  fLogin.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var f = ev.target, r = CloneAuth.login(f.username.value.trim(), f.password.value);
+    if (!r.ok) { msg.textContent = r.msg; msg.className = 'lg-msg'; return; }
+    msg.textContent = 'Đăng nhập thành công, đang chuyển...'; msg.className = 'lg-msg ok';
+    var next = new URLSearchParams(location.search).get('next');
+    setTimeout(function () { location.href = next || (r.user.role === 'admin' ? 'admin.html' : 'index.html'); }, 350);
+  });
+  fReg.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var f = ev.target, r = CloneAuth.register(f.username.value.trim(), f.email.value.trim(), f.password.value);
+    if (!r.ok) { msg.textContent = r.msg; msg.className = 'lg-msg'; return; }
+    msg.textContent = 'Tạo tài khoản thành công, đang vào trang chủ...'; msg.className = 'lg-msg ok';
+    setTimeout(function () { location.href = 'index.html'; }, 400);
+  });
+  var u = new URLSearchParams(location.search).get('next');
+  if (u && /admin\.html/.test(u)) { msg.textContent = 'Cần đăng nhập bằng tài khoản quản trị để vào trang quản trị.'; }
+})();
+</script>
+</body>
+</html>

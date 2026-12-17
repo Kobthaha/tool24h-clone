@@ -95,19 +95,6 @@
   var pretty = slug.replace(/-/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); });
   document.getElementById('gName').textContent = pretty;
 
-  var me = window.CloneAuth ? CloneAuth.current() : null;
-  var keyOk = window.CloneAuth ? CloneAuth.keyOk(me) : false;
-
-  if (!me) {
-    var lock = document.getElementById('lock');
-    lock.style.display = '';
-    lock.innerHTML = 'Bạn chưa đăng nhập. <a href="login.html?next=tool.html%3Fslug%3D' + encodeURIComponent(slug) + '">Đăng nhập</a> để dùng công cụ.';
-  } else if (!keyOk) {
-    var lock2 = document.getElementById('lock');
-    lock2.style.display = '';
-    lock2.innerHTML = 'Tài khoản <b>' + me.username + '</b> chưa có key còn hạn. <a href="prices.html">Mua gói key</a> hoặc nhập mã giảm giá.';
-  }
-
   var portId = 1 + (Math.abs(hashCode(slug)) % 8);
   function hashCode(s) { var h = 0; for (var i = 0; i < s.length; i++) h = ((h << 5) - h + s.charCodeAt(i)) | 0; return h; }
 

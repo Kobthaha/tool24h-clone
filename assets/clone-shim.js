@@ -1,6 +1,6 @@
 /* Tool24h static clone — local mock backend + auth.
- * Intercepts fetch('ajax.php?a=...') and login/register forms so the dumped
- * front-end runs on a static host (GitHub Pages) with no PHP.
+ * Intercepts fetch('ajax.php?a=...') so the dumped front-end runs on a
+ * static host (GitHub Pages) with no PHP and no login.
  * All state lives in localStorage. Demo only — not real security. */
 (function () {
   'use strict';

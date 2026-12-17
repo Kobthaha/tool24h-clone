@@ -1,0 +1,167 @@
+/* ============================================================
+ *  v57 · (1) Nhóm "Nạp Số Dư" thu gọn trong menu trượt
+ *        (2) Nút "Lịch sử dự đoán / Đổi game" nằm dưới bánh răng
+ * ============================================================ */
+
+/* ---------- 1. NHÓM NẠP SỐ DƯ (accordion) ---------- */
+.drawer .dgrp{padding:6px 10px 4px}
+.drawer .dgrp-h{
+  width:100%;display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:12px;
+  background:transparent;border:0;cursor:pointer;color:var(--muted,#8b98a9);
+  font:inherit;font-weight:700;text-align:left;
+  transition:background .18s ease,color .18s ease;
+}
+.drawer .dgrp-h:hover{background:var(--panel,rgba(255,255,255,.06));color:var(--fg,#e8eef6)}
+.drawer .dgrp-h .ib{
+  width:30px;height:30px;border-radius:9px;flex:0 0 auto;display:grid;place-items:center;
+  background:var(--panel2,rgba(255,255,255,.05));color:inherit;
+}
+.drawer .dgrp-h .ib svg{width:17px;height:17px}
+.drawer .dgrp-h .dgrp-t{flex:1 1 auto;letter-spacing:.2px}
+.drawer .dgrp-h .dgrp-c{display:grid;place-items:center;opacity:.75;transition:transform .22s ease}
+.drawer .dgrp-h .dgrp-c svg{width:16px;height:16px}
+.drawer .dgrp.open .dgrp-h{color:var(--fg,#e8eef6)}
+.drawer .dgrp.open .dgrp-h .ib{background:var(--pri,#4aa8ff);color:var(--pri-fg,#fff)}
+.drawer .dgrp.open .dgrp-h .dgrp-c{transform:rotate(180deg)}
+.drawer .dgrp-b{
+  display:grid;grid-template-rows:0fr;overflow:hidden;
+  transition:grid-template-rows .24s ease,opacity .2s ease;opacity:.4;
+}
+.drawer .dgrp.open .dgrp-b{grid-template-rows:1fr;opacity:1}
+.drawer .dgrp-b > div{min-height:0}
+.drawer .dgrp-b .dlist{padding:2px 0 6px 20px;position:relative}
+.drawer .dgrp-b .dlist::before{
+  content:"";position:absolute;left:8px;top:6px;bottom:10px;width:2px;border-radius:2px;
+  background:linear-gradient(180deg,var(--pri,#4aa8ff),transparent);opacity:.45;
+}
+
+/* ---------- 2. NÚT LỊCH SỬ DỰ ĐOÁN (dưới bánh răng) ---------- */
+.ai-hist-btn{
+  position:fixed;left:14px;top:132px;z-index:80;width:46px;height:46px;border-radius:50%;
+  display:grid;place-items:center;cursor:pointer;color:#8fd0ff;
+  background:linear-gradient(145deg,rgba(18,26,44,.96),rgba(10,15,28,.96));border:1px solid rgba(143,208,255,.35);
+  box-shadow:0 8px 22px rgba(0,0,0,.42);backdrop-filter:blur(6px);
+  transition:transform .18s ease,border-color .18s ease,color .18s ease;
+}
+.ai-hist-btn svg{width:23px;height:23px}
+.ai-hist-btn:hover{transform:translateY(-2px);border-color:#8fd0ff}
+.ai-hist-btn.on{color:#ffd479;border-color:#ffd479}
+.ai-hist-btn .hb-dot{
+  position:absolute;top:-3px;right:-3px;width:10px;height:10px;border-radius:50%;
+  background:#2fd67b;box-shadow:0 0 0 2px rgba(8,14,28,.9);animation:hbPulse 1.6s ease-in-out infinite;
+}
+@keyframes hbPulse{50%{opacity:.35;transform:scale(.8)}}
+
+.ai-hist-mask{
+  position:fixed;inset:0;z-index:121;display:none;align-items:center;justify-content:center;
+  background:rgba(2,6,16,.72);padding:16px;backdrop-filter:blur(3px);
+}
+.ai-hist-mask.on{display:flex}
+.ai-hist-box{
+  width:100%;max-width:560px;max-height:86vh;overflow:auto;color:#e9f1fb;
+  background:linear-gradient(165deg,#0d1730,#070c19);
+  border:1px solid rgba(143,208,255,.28);border-radius:18px;
+  box-shadow:0 26px 60px rgba(0,0,0,.6);padding:16px 16px 14px;
+}
+.ai-hist-head{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  font-size:12px;font-weight:800;letter-spacing:1.1px;color:#8fd0ff}
+.ai-hist-x{width:32px;height:32px;border-radius:50%;background:transparent;cursor:pointer;
+  border:1px solid rgba(143,208,255,.35);color:#8fd0ff;font-size:15px}
+.ai-hist-sec{margin:14px 0 8px;font-size:10.5px;letter-spacing:1.6px;font-weight:900;color:#7f92ab}
+.ai-hist-ports{display:flex;flex-wrap:wrap;gap:8px}
+.ai-hist-port{
+  display:inline-flex;align-items:center;gap:6px;padding:9px 13px;border-radius:999px;cursor:pointer;
+  background:rgba(255,255,255,.05);border:1px solid rgba(143,208,255,.22);color:#cfe2f6;
+  font-size:12.5px;font-weight:700;transition:all .16s ease;
+}
+.ai-hist-port:hover{border-color:#8fd0ff;color:#fff;transform:translateY(-1px)}
+.ai-hist-port.on{background:linear-gradient(135deg,#2f7fff,#38d1ff);border-color:transparent;color:#04101f}
+.ai-hist-port.maint{opacity:.45;cursor:not-allowed}
+.ai-hist-port small{font-weight:600;opacity:.7}
+.ai-hist-stat{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
+.ai-hist-stat .pill{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);
+  border-radius:999px;padding:5px 10px;font-size:11.5px}
+.ai-hist-rows{margin-top:8px;border:1px solid rgba(255,255,255,.07);border-radius:12px;overflow:hidden}
+.ai-hist-row{display:grid;grid-template-columns:1.1fr 1.3fr 1fr 1fr;gap:6px;padding:9px 11px;
+  font-size:12.5px;border-top:1px solid rgba(255,255,255,.06);align-items:center}
+.ai-hist-row:first-child{border-top:0}
+.ai-hist-row.head{font-size:10px;letter-spacing:1.2px;color:#7f92ab;font-weight:900;background:rgba(255,255,255,.03)}
+.ai-hist-row .t{color:#4ade80;font-weight:800}
+.ai-hist-row .x{color:#f87171;font-weight:800}
+.ai-hist-row .w{color:#4ade80;font-weight:800}
+.ai-hist-row .l{color:#f87171;font-weight:800}
+.ai-hist-empty{padding:16px;text-align:center;color:#7f92ab;font-size:12.5px}
+.ai-hist-note{margin-top:10px;font-size:11px;color:#6f8197;line-height:1.5}
+.ai-hist-toast{
+  position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:99999;
+  background:rgba(8,14,28,.95);border:1px solid rgba(143,208,255,.4);color:#e9f1fb;
+  padding:10px 16px;border-radius:999px;font-size:13px;box-shadow:0 12px 30px rgba(0,0,0,.5);
+}
+@media (max-width:640px){
+  .ai-hist-btn{width:42px;height:42px;top:120px;left:14px}
+  .ai-hist-row{grid-template-columns:.9fr 1.2fr .9fr .9fr;font-size:11.5px}
+}
+
+/* ============================================================
+ *  v63 · BANG CHON GAME (giong mau thiet ke) + KHUNG ROBOT
+ * ========================================================== */
+.gsw-sec{display:flex;align-items:center;gap:8px;font-size:13px!important;letter-spacing:.4px!important;color:#fff!important;text-transform:none}
+.gsw-desc{margin:2px 0 10px;font-size:11.5px;line-height:1.5;color:#8b9bb1}
+.gsw-search{margin-bottom:10px}
+.gsw-search input{
+  width:100%;padding:11px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.10);
+  background:#14161c;color:#e8eef7;font:600 13px/1.2 inherit;outline:none;transition:border-color .2s,box-shadow .2s}
+.gsw-search input::placeholder{color:#6b7a8d;font-weight:500}
+.gsw-search input:focus{border-color:#3b82f6;box-shadow:0 0 0 3px rgba(59,130,246,.18)}
+.gsw-list{display:flex!important;flex-direction:column;gap:9px;max-height:46vh;overflow:auto;padding-right:4px}
+.gsw-list::-webkit-scrollbar{width:7px}
+.gsw-list::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:8px}
+.gsw-item{
+  display:grid;grid-template-columns:44px minmax(0,1fr) 14px;align-items:center;gap:12px;
+  width:100%;padding:11px 14px;border-radius:14px;cursor:pointer;text-align:left;
+  background:#15171d;border:1px solid rgba(255,255,255,.06);color:#e9eef6;
+  transition:background .18s,border-color .18s,transform .18s}
+.gsw-item:hover{background:#1b1e26;border-color:rgba(59,130,246,.45);transform:translateY(-1px)}
+.gsw-item.on{border-color:#3b82f6;background:#182132}
+.gsw-item.maint{opacity:.45;cursor:not-allowed}
+.gsw-logo{width:44px;height:44px;border-radius:12px;overflow:hidden;display:grid;place-items:center;background:#0e1014;border:1px solid rgba(255,255,255,.07)}
+.gsw-logo img{width:100%;height:100%;object-fit:cover}
+.gsw-logo b{font-size:14px;font-weight:900;color:#8fb4ff}
+.gsw-txt{display:flex;flex-direction:column;min-width:0}
+.gsw-txt strong{font-size:14.5px;font-weight:800;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gsw-txt small{font-size:11px;color:#8b9bb1;margin-top:2px}
+.gsw-dot{width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 8px rgba(34,197,94,.75)}
+.gsw-item.maint .gsw-dot{background:#f87171;box-shadow:none}
+.gsw-item.loading{opacity:.6;pointer-events:none}
+.gsw-item.loading .gsw-dot{animation:gswPulse .8s linear infinite}
+@keyframes gswPulse{0%,100%{opacity:1}50%{opacity:.15}}
+@media(max-width:520px){.gsw-item{grid-template-columns:40px minmax(0,1fr) 12px;padding:10px 11px}
+  .gsw-logo{width:40px;height:40px}.gsw-txt strong{font-size:13.5px}}
+
+/* ---- KHUNG ROBOT DU DOAN (bam theo anh mau) ---- */
+.ai-pred-box.robot-hud{
+  display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px;
+  padding:12px 15px 12px 6px;border-radius:18px;
+  background:linear-gradient(145deg,rgba(18,20,28,.93),rgba(10,12,18,.96));
+  border:1px solid rgba(255,255,255,.10);
+  box-shadow:0 26px 54px -26px #000,inset 0 1px 0 rgba(255,255,255,.10)}
+.robot-hud .apb-bot{width:118px;height:118px;object-fit:contain;filter:drop-shadow(0 6px 14px rgba(0,0,0,.55));flex:0 0 118px;margin:-14px 0 -14px -6px;
+  animation:rbtFloat 3.4s ease-in-out infinite}
+@keyframes rbtFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.robot-hud .apb-hud{min-width:0}
+.robot-hud .apb-brand{font-size:10px;font-weight:900;letter-spacing:2.4px;color:#9fb0c6;text-transform:uppercase;margin-bottom:4px}
+.robot-hud .apb-line{display:flex;align-items:baseline;gap:6px;line-height:1.35}
+.robot-hud .apb-k{font-size:11.5px;color:#93a3b8;font-weight:700}
+.robot-hud .apb-sid{font-size:15px;font-weight:900;color:#fff;letter-spacing:.3px}
+.robot-hud .apb-pick{font-size:16px;font-weight:900;letter-spacing:1px;color:#fff}
+.ai-pred-box.robot-hud.t .apb-pick{color:#4ade80;text-shadow:0 0 14px rgba(74,222,128,.45)}
+.ai-pred-box.robot-hud.x .apb-pick{color:#fb7185;text-shadow:0 0 14px rgba(251,113,133,.45)}
+.robot-hud .apb-meter{height:6px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden;margin:7px 0 5px}
+.robot-hud .apb-meter i{display:block;height:100%;border-radius:99px;
+  background:linear-gradient(90deg,#22c55e,#38bdf8);transition:width .45s ease}
+.ai-pred-box.robot-hud.x .apb-meter i{background:linear-gradient(90deg,#fb7185,#f59e0b)}
+.robot-hud .apb-conf{font-size:11.5px;font-weight:700;color:#93a3b8}
+.robot-hud .apb-conf b{color:#fff;font-weight:900}
+.robot-hud .apb-sic-v{font-size:13px;font-weight:900;color:#ffd479}
+@media(max-width:520px){.robot-hud .apb-bot{width:96px;height:96px;flex-basis:96px}
+  .robot-hud .apb-pick{font-size:14.5px}.robot-hud .apb-sid{font-size:13.5px}}

@@ -1,0 +1,83 @@
+/* ============================================================
+ * V58 · KIEMLUA x PHANMEMGAME VISUAL REFRESH
+ * Chỉ thay lớp trình bày; giữ nguyên luồng PHP, dữ liệu và API.
+ * ============================================================ */
+
+:root{
+  --bg:#eef2f8;--bg2:#ffffff;--panel:#ffffff;--panel2:#f4f7fb;
+  --surface:#ffffff;--surface2:#edf2f8;--hdr-bg:rgba(255,255,255,.92);
+  --line:rgba(34,51,84,.13);--fg:#111a2d;--fg2:#53617a;--muted:#8390a7;
+  --pri:#7357e8;--pri2:#119cca;--pri-fg:#ffffff;--pri-soft:rgba(115,87,232,.11);
+  --pri-line:rgba(115,87,232,.35);--ok:#0aa47b;--warn:#e99a12;--bad:#ef476f;
+  --vip:#f1b62f;--purple:#7357e8;--radius:8px;
+  --grad:linear-gradient(135deg,#7357e8,#167cbd);
+  --grad-gold:linear-gradient(135deg,#ffbf24,#ef7d14);
+  --shadow:0 18px 44px -30px rgba(20,31,58,.46);
+  --shadow-sm:0 12px 28px -24px rgba(20,31,58,.48);
+  --font:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-display:'Space Grotesk',var(--font);
+}
+body.dark{
+  --bg:#0b1428;--bg2:#121e33;--panel:#17243a;--panel2:#111c31;
+  --surface:#101b2e;--surface2:#1d2a42;--hdr-bg:rgba(11,20,40,.93);
+  --line:rgba(142,163,203,.16);--fg:#f2f5fb;--fg2:#a7b3c9;--muted:#74839e;
+  --pri:#8b5cf6;--pri2:#16b6d4;--pri-fg:#ffffff;--pri-soft:rgba(139,92,246,.14);
+  --pri-line:rgba(139,92,246,.44);--ok:#16c995;--warn:#f6a915;--bad:#ff5576;
+  --vip:#ffc846;--purple:#9b72ff;
+  --grad:linear-gradient(135deg,#7c3fe4,#0f91bc);
+  --grad-gold:linear-gradient(135deg,#ffbd20,#f17614);
+  --shadow:0 22px 48px -28px rgba(0,0,0,.92);
+  --shadow-sm:0 12px 28px -22px rgba(0,0,0,.9);
+}
+
+html,body,body.dark{background:var(--bg)}
+body:before{opacity:.55;background-image:linear-gradient(color-mix(in srgb,var(--pri) 5%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--pri2) 5%,transparent) 1px,transparent 1px);background-size:28px 28px;mask-image:linear-gradient(to bottom,#000,transparent 82%)}
+.wrap{max-width:1240px;padding:22px clamp(14px,3vw,34px)}
+.hdr{height:62px;background:var(--hdr-bg);border-bottom:1px solid var(--line)}
+.hdr-in{height:62px}.marq{height:34px;background:color-mix(in srgb,var(--panel2) 92%,transparent)}
+.marq .spk{height:34px;background:transparent;color:var(--pri2)}
+.drawer{background:var(--bg2);border-right:3px solid var(--pri);box-shadow:none}
+.drawer .dhead{min-height:108px}.drawer .dlist a,.drawer .dgrp-h{border-radius:6px}
+.drawer .dlist a.on{background:color-mix(in srgb,var(--pri) 22%,var(--panel));box-shadow:inset 3px 0 0 var(--pri)}
+.card,.pk,.gcard,.stat,.tblwrap,.pcard,.predict-shell,.modal{border-radius:8px;box-shadow:var(--shadow-sm)}
+.btn,.authbtn,.icobtn,.mbtn,.inp,textarea.inp,select.inp,input,select,textarea{border-radius:7px!important}
+.btn{font-weight:800}.btn-primary{background:var(--grad);border-color:transparent}.btn-ok{background:linear-gradient(135deg,#087f69,#10a17c)}
+.footer{background:var(--bg2)}
+
+/* NẠP TIỀN: wizard gọn theo mẫu tham chiếu */
+.pay-shell{max-width:760px;margin:28px auto 56px}
+.pay-title{text-align:center;margin-bottom:18px}.pay-title .pay-kicker{color:var(--pri);background:var(--pri-soft);border:1px solid var(--pri-line);border-radius:5px}
+.pay-title h1{margin:10px 0 4px;font:800 clamp(23px,4vw,31px)/1.15 var(--font-display);text-transform:uppercase;color:var(--fg)}
+.pay-title p{margin:0;color:var(--fg2);font-size:13px}
+.pay-wizard{display:grid;gap:14px}.pay-panel{padding:20px;border:1px solid var(--pri-line);background:var(--panel);border-radius:8px;box-shadow:var(--shadow)}
+.pay-panel-head{display:grid;grid-template-columns:40px minmax(0,1fr);align-items:center;gap:12px;margin-bottom:14px}
+.pay-panel-step{width:40px;height:40px;display:grid;place-items:center;border-radius:8px;background:linear-gradient(145deg,#2786f2,#2856be);color:#fff;font-size:18px;font-weight:900}
+.pay-panel-step.alt{background:linear-gradient(145deg,#ffa90c,#dc7600)}
+.pay-panel-head strong{display:block;font-size:13px;letter-spacing:.5px}.pay-panel-head small{display:block;margin-top:3px;color:var(--muted)}
+.bank-choice{width:min(250px,100%);display:grid;grid-template-columns:44px minmax(0,1fr) 20px;align-items:center;gap:11px;padding:11px;border:1px solid var(--pri);border-radius:8px;background:var(--pri-soft);box-shadow:0 0 22px -14px var(--pri);color:var(--fg)}
+.bank-choice img{width:44px;height:44px;object-fit:contain;border-radius:8px;background:var(--surface)}
+.bank-choice b,.bank-choice small{display:block}.bank-choice b{font-size:14px}.bank-choice small{margin-top:2px;color:var(--fg2);font-family:'JetBrains Mono',monospace;font-size:11px}.bank-choice-check{width:18px;height:18px;display:grid;place-items:center;border-radius:50%;background:var(--pri);color:#fff;font-size:11px}
+.pay-panel .amount-input{margin-bottom:8px}.pay-panel .deposit-amount{height:52px!important;font:700 18px 'JetBrains Mono',monospace!important;border:1px solid var(--pri)!important;background:var(--surface)!important}
+.pay-panel .amount-grid{grid-template-columns:repeat(6,1fr);gap:7px}.pay-panel .amount-chip{min-height:40px;padding:7px 5px}.pay-panel .amount-chip small{display:none}.pay-panel .amount-note{margin:10px 0}.pay-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,.55fr);gap:8px}.pay-actions .btn{width:100%;justify-content:center}
+.pay-balance-line{display:flex;justify-content:space-between;gap:12px;margin:12px 2px 0;color:var(--muted);font-size:12px}.pay-balance-line b{color:var(--fg)}
+.pay-order-shell{max-width:900px;margin:24px auto 50px}.pay-order-shell .pay-wrap{grid-template-columns:.82fr 1.18fr}.pay-order-shell .pay-steps{margin-bottom:14px}
+.pay-qr,.pay-info{border-radius:8px}.pi-row{border-radius:7px}.pq-img{border-radius:8px}.pq-img img{border-radius:4px}
+
+/* MUA KEY: dashboard pricing đậm chất gaming nhưng không đổi luồng mua */
+.price-page{max-width:1100px;margin:0 auto 52px}.price-head{max-width:none;text-align:left;margin:24px 0 18px;padding:20px 22px;border:1px solid var(--pri-line);border-left:4px solid var(--pri);border-radius:8px;background:linear-gradient(110deg,var(--panel),color-mix(in srgb,var(--pri) 10%,var(--panel)))}
+.price-head .h1{margin:6px 0;font-size:clamp(25px,4vw,36px);text-transform:uppercase}.price-kicker{color:var(--pri2)}
+.price-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important}.price-grid .pk{min-height:245px;padding:22px 18px!important;border:1px solid var(--line);text-align:left;justify-content:flex-start;background:linear-gradient(145deg,var(--panel),var(--panel2))}
+.price-grid .pk:before{content:'KEY LICENSE';display:block;margin-bottom:22px;color:var(--muted);font:800 9px 'JetBrains Mono',monospace;letter-spacing:1.4px}.price-grid .pk.best{border-color:var(--vip);box-shadow:0 18px 45px -28px color-mix(in srgb,var(--vip) 80%,transparent)}
+.price-grid .pk h4{font-size:17px;margin-bottom:8px}.price-grid .pk .price{font-size:30px;color:var(--pri2)}.price-grid .pk .vip{margin:8px 0 18px;color:var(--fg2)}
+.buy-mask .buy-box{border-radius:8px}.buy-head,.buy-sum,.gift-row .inp,.buy-body .btn-lg{border-radius:7px}
+
+/* Shop và nội dung toàn site cùng ngôn ngữ hình ảnh */
+.shop-hero{border-radius:8px;background:linear-gradient(110deg,color-mix(in srgb,var(--pri) 82%,#16233c),color-mix(in srgb,var(--pri2) 72%,#16233c));box-shadow:var(--shadow)}
+.shop-kicker,.sc-badge,.sc-stock{border-radius:5px}.shop-card,.sd-media,.sd-info,.ord-card{border-radius:8px}.shop-card:hover{transform:translateY(-2px)}
+.slider,.vip-home,.vcard,.trust-card,.hot-game-card,.game-picker{border-radius:8px!important}
+.rv3d,.rv3d.in,.tilt3d{transform:none!important;opacity:1!important}
+
+@media(max-width:900px){.price-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.pay-order-shell .pay-wrap{grid-template-columns:1fr}}
+@media(max-width:620px){.pay-shell{margin-top:18px}.pay-panel{padding:15px}.pay-panel .amount-grid{grid-template-columns:repeat(3,1fr)}.pay-actions{grid-template-columns:1fr}.pay-balance-line{flex-direction:column;gap:4px}.price-grid{grid-template-columns:1fr!important}.price-head{padding:17px}.price-grid .pk{min-height:215px}.pay-title h1{font-size:23px}}
+
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}

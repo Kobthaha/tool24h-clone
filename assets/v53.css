@@ -1,0 +1,213 @@
+/* ============================================================
+   v53 · Làm mới giao diện + hiệu ứng bấm (không âm thanh)
+   Nạp SAU tất cả css khác nên chỉ tinh chỉnh, không phá layout cũ.
+   ============================================================ */
+
+:root {
+  --fx-ring: color-mix(in srgb, var(--pri, #f5b82e) 55%, transparent);
+  --v53-line: color-mix(in srgb, var(--pri, #f5b82e) 22%, transparent);
+  --v53-glass: rgba(255, 255, 255, .04);
+}
+
+/* ---------- 1. Hiệu ứng bấm ---------- */
+.fx-ripple {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 255, 255, .45), rgba(255, 255, 255, 0) 65%);
+  transform: scale(0);
+  opacity: .85;
+  animation: fxRip .6s cubic-bezier(.22, .8, .3, 1) forwards;
+  z-index: 2;
+}
+@keyframes fxRip { to { transform: scale(1); opacity: 0; } }
+
+.fx-press {
+  transform: scale(.965) !important;
+  filter: brightness(1.08);
+  transition: transform .09s ease, filter .09s ease !important;
+}
+button, .btn, .icobtn, .authbtn, .tabs a, .dlist a, .chip {
+  transition: transform .18s cubic-bezier(.2, .9, .3, 1.35), box-shadow .2s ease,
+              background .2s ease, color .2s ease, border-color .2s ease;
+}
+
+.fx-spark {
+  position: fixed;
+  width: 0; height: 0;
+  pointer-events: none;
+  z-index: 100000;
+}
+.fx-spark i {
+  position: absolute;
+  left: 0; top: 0;
+  width: 3px; height: 12px;
+  margin: -6px 0 0 -1.5px;
+  border-radius: 3px;
+  background: var(--pri, #f5b82e);
+  opacity: .9;
+  transform-origin: 50% 50%;
+  animation: fxSpark .5s ease-out forwards;
+}
+@keyframes fxSpark {
+  0%   { opacity: .95; translate: 0 0; scale: 1; }
+  100% { opacity: 0; translate: 0 -22px; scale: .4; }
+}
+
+.fx-rise { opacity: 0; transform: translateY(14px); }
+.fx-rise.fx-in {
+  opacity: 1; transform: none;
+  transition: opacity .5s ease, transform .5s cubic-bezier(.2, .8, .3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-rise, .fx-rise.fx-in { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .fx-ripple, .fx-spark { display: none !important; }
+}
+
+/* ---------- 2. Nút ---------- */
+.btn, button.btn, .authbtn {
+  border-radius: 12px;
+  font-weight: 600;
+  letter-spacing: .2px;
+  position: relative;
+  overflow: hidden;
+}
+.btn:hover, .authbtn:hover { transform: translateY(-1px); }
+.btn-primary, .authbtn.pri {
+  background: var(--grad, linear-gradient(135deg, var(--pri, #f5b82e), var(--pri2, #ff9f1c)));
+  border: 0;
+  color: #0b0d12;
+  box-shadow: 0 6px 18px -8px var(--fx-ring);
+}
+.btn-primary:hover, .authbtn.pri:hover { box-shadow: 0 12px 26px -10px var(--fx-ring); }
+.btn-lg { padding: 12px 22px; font-size: 15px; }
+
+/* ---------- 3. Thẻ / bảng ---------- */
+.card {
+  border-radius: 16px;
+  border: 1px solid var(--v53-line);
+  background-image: linear-gradient(180deg, var(--v53-glass), transparent 120px);
+  transition: border-color .25s ease, box-shadow .25s ease, transform .25s ease;
+}
+.card:hover { border-color: color-mix(in srgb, var(--pri, #f5b82e) 38%, transparent); }
+.tblwrap {
+  border-radius: 14px;
+  border: 1px solid var(--v53-line);
+  overflow: auto;
+}
+.tblwrap table { border-collapse: collapse; width: 100%; }
+.tblwrap th {
+  position: sticky; top: 0; z-index: 1;
+  background: color-mix(in srgb, var(--pri, #f5b82e) 12%, #10131b);
+  text-transform: uppercase;
+  font-size: 11.5px;
+  letter-spacing: .6px;
+}
+.tblwrap tr:hover td { background: color-mix(in srgb, var(--pri, #f5b82e) 7%, transparent); }
+
+/* ---------- 4. Ô nhập ---------- */
+.inp {
+  border-radius: 11px;
+  transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+.inp:focus {
+  outline: none;
+  border-color: var(--pri, #f5b82e);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--pri, #f5b82e) 22%, transparent);
+}
+.lbl { letter-spacing: .3px; opacity: .85; }
+
+/* ---------- 5. Thanh tab quản trị ---------- */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 16px;
+  border: 1px solid var(--v53-line);
+  background: rgba(255, 255, 255, .03);
+  backdrop-filter: blur(8px);
+}
+.tabs a {
+  padding: 9px 14px;
+  border-radius: 11px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: .4px;
+  border: 1px solid transparent;
+  position: relative;
+  overflow: hidden;
+}
+.tabs a:hover { border-color: var(--v53-line); transform: translateY(-1px); }
+.tabs a.on {
+  background: var(--grad, linear-gradient(135deg, var(--pri, #f5b82e), var(--pri2, #ff9f1c)));
+  color: #0b0d12;
+  box-shadow: 0 8px 20px -10px var(--fx-ring);
+}
+
+/* ---------- 6. Trang THÔNG BÁO trong admin ---------- */
+.annadm { display: grid; gap: 16px; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); margin-top: 14px; }
+@media (max-width: 900px) { .annadm { grid-template-columns: 1fr; } }
+.annadm .card { padding: 18px; }
+.ann-head { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+.ann-head h3 { margin: 0; font-size: 17px; }
+.ann-badge {
+  margin-left: auto;
+  font-size: 11px; font-weight: 800; letter-spacing: .6px;
+  padding: 5px 10px; border-radius: 999px;
+  border: 1px solid currentColor;
+}
+.ann-badge.on { color: #2fd67b; }
+.ann-badge.off { color: #9aa3ad; }
+
+.ann-switch { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; background: var(--v53-glass); border: 1px solid var(--v53-line); cursor: pointer; }
+.ann-switch input { width: 18px; height: 18px; accent-color: var(--pri, #f5b82e); }
+
+.ann-themes { display: flex; flex-wrap: wrap; gap: 8px; }
+.ann-th {
+  display: flex; gap: 8px; align-items: center;
+  padding: 9px 13px; border-radius: 999px;
+  border: 2px solid #f5b82e; cursor: pointer;
+  font-size: 13px; font-weight: 600;
+  position: relative; overflow: hidden;
+}
+.ann-th input { accent-color: currentColor; }
+.ann-th:has(input:checked) { background: color-mix(in srgb, currentColor 16%, transparent); box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 18%, transparent); }
+.ann-t-gold { border-color: #f5b82e; color: #f5b82e; }
+.ann-t-red { border-color: #ff4d4f; color: #ff4d4f; }
+.ann-t-blue { border-color: #3aa0ff; color: #3aa0ff; }
+.ann-t-green { border-color: #2fd67b; color: #2fd67b; }
+.ann-t-purple { border-color: #b06bff; color: #b06bff; }
+.ann-t-dark { border-color: #9aa3ad; color: #9aa3ad; }
+
+/* khung xem trước */
+.annprev { --c: #f5b82e; }
+.annprev-stage {
+  border-radius: 14px;
+  border: 1px dashed var(--v53-line);
+  background: repeating-linear-gradient(45deg, rgba(255,255,255,.02) 0 10px, transparent 10px 20px);
+  padding: 18px;
+  display: flex; align-items: center; justify-content: center;
+}
+.annprev-box {
+  width: 100%; max-width: 340px;
+  background: linear-gradient(160deg, #1b1408, #0c0a06);
+  border: 2px solid var(--c); border-radius: 16px;
+  padding: 18px 16px 14px; color: #fff;
+  box-shadow: 0 0 30px color-mix(in srgb, var(--c) 40%, transparent);
+}
+.annprev-box h4 { margin: 0 0 8px; color: var(--c); font-size: 17px; word-break: break-word; }
+.annprev-box p { margin: 0; white-space: pre-line; line-height: 1.55; font-size: 14px; min-height: 22px; word-break: break-word; }
+.annprev-bar { height: 4px; background: rgba(255,255,255,.12); border-radius: 4px; margin-top: 14px; overflow: hidden; }
+.annprev-bar i { display: block; height: 100%; width: 60%; background: var(--c); }
+.annprev-s { font-size: 11.5px; opacity: .7; margin-top: 6px; text-align: right; }
+.annprev.t-gold { --c: #f5b82e; } .annprev.t-red { --c: #ff4d4f; } .annprev.t-blue { --c: #3aa0ff; }
+.annprev.t-green { --c: #2fd67b; } .annprev.t-purple { --c: #b06bff; } .annprev.t-dark { --c: #9aa3ad; }
+
+/* ---------- 7. Header / menu mượt hơn ---------- */
+.hdr { backdrop-filter: blur(10px); }
+.icobtn { border-radius: 12px; }
+.icobtn:hover { transform: translateY(-1px) rotate(-3deg); }
+.dlist a { border-radius: 12px; position: relative; overflow: hidden; }
+.dlist a:hover { transform: translateX(3px); }
